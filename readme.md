@@ -51,4 +51,6 @@ Until 2026 this repository was a JSON API over the same data, in F#. It's at the
 
 Unofficial, and not connected to Luas or Transport Infrastructure Ireland. The times come from TII's [Luas Forecasting API](https://data.gov.ie/dataset/luas-forecasting-api), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+The tram icon is Google's [Material Symbols](https://github.com/google/material-design-icons) "tram", under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 Developed by Tasos Piotopoulos of [DrinkBird](http://drinkbird.com). [Privacy policy](PRIVACY.md).

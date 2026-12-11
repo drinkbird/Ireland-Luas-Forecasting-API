@@ -22,11 +22,11 @@ Add the stops you use as favourites and say when you use them. In the morning, y
 
 Every stop on the Red and Green Lines is included. There's no phone app to install, no account and no ads.
 
-Next Tram is an unofficial app. It isn't connected to Luas or Transport Infrastructure Ireland. Times come from TII's Luas Forecasting API, under the Creative Commons Attribution 4.0 licence. They're forecasts, and can differ from the displays at the stops.
+Next Tram is an unofficial app. It isn't connected to Luas or Transport Infrastructure Ireland. Times come from TII's Luas Forecasting API, under the Creative Commons Attribution 4.0 licence. They're forecasts, and can differ from the displays at the stops. The tram icon is Google's Material Symbols "tram", under the Apache License 2.0.
 
 ## Graphics
 
-- `icon-512.png`, `feature-graphic.png`: drawn by `StoreGraphics.java`
+- `icon-512.png`, `feature-graphic.png`: drawn by `StoreGraphics.java`, from Google's Material Symbols "tram" icon
 - `screenshots/`: from the Wear OS 6 emulator, with example times
 
 ## Play Console

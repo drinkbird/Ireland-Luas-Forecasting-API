@@ -1,21 +1,19 @@
-<!-- A tram seen from the front, in the amber of the displays at the stops. -->
+<!-- A tram seen from the front, in the amber of the displays at the stops.
+     The tram is Google's Material Symbols "tram" (Rounded, filled), under the Apache License 2.0:
+     https://github.com/google/material-design-icons -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFB300"
-        android:pathData="M42,32h24a8,8 0 0 1 8,8v26a8,8 0 0 1 -8,8h-24a8,8 0 0 1 -8,-8v-26a8,8 0 0 1 8,-8z" />
-    <path
-        android:fillColor="#1A1A1A"
-        android:pathData="M42,39h24a2,2 0 0 1 2,2v14a2,2 0 0 1 -2,2h-24a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2z" />
-    <path
-        android:fillColor="#1A1A1A"
-        android:pathData="M43.5,65.5m-3,0a3,3 0 1 1 6,0a3,3 0 1 1 -6,0M64.5,65.5m-3,0a3,3 0 1 1 6,0a3,3 0 1 1 -6,0" />
-    <path
-        android:strokeColor="#FFB300"
-        android:strokeWidth="3"
-        android:strokeLineCap="round"
-        android:pathData="M47,26h14M54,26v6M42,78l-4,5M66,78l4,5" />
+    <!-- The icon's 960-unit box, scaled to 56 units and centred. Its y runs from -960 to 0. -->
+    <group
+        android:scaleX="0.058333"
+        android:scaleY="0.058333"
+        android:translateX="26"
+        android:translateY="82">
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M160-260v-380q0-97 85-127t195-33l30-60H310q-13 0-21.5-8.5T280-890q0-13 8.5-21.5T310-920h340q13 0 21.5 8.5T680-890q0 13-8.5 21.5T650-860H550l-30 60q119 3 199.5 32.5T800-640v380q0 59-40.5 99.5T660-120l20 20q17 17 8 38.5T655-40q-7 0-13.5-2.5T630-50l-70-70H400l-70 70q-5 5-11.5 7.5T305-40q-23 0-32.5-21.5T280-100l20-20q-59 0-99.5-40.5T160-260Zm320 20q25 0 42.5-17.5T540-300q0-25-17.5-42.5T480-360q-25 0-42.5 17.5T420-300q0 25 17.5 42.5T480-240ZM240-480h480v-120H240v120Z" />
+    </group>
 </vector>
