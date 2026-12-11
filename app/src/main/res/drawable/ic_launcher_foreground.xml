@@ -1,0 +1,21 @@
+<!-- A tram seen from the front, in the amber of the displays at the stops. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M42,32h24a8,8 0 0 1 8,8v26a8,8 0 0 1 -8,8h-24a8,8 0 0 1 -8,-8v-26a8,8 0 0 1 8,-8z" />
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M42,39h24a2,2 0 0 1 2,2v14a2,2 0 0 1 -2,2h-24a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2z" />
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M43.5,65.5m-3,0a3,3 0 1 1 6,0a3,3 0 1 1 -6,0M64.5,65.5m-3,0a3,3 0 1 1 6,0a3,3 0 1 1 -6,0" />
+    <path
+        android:strokeColor="#FFB300"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M47,26h14M54,26v6M42,78l-4,5M66,78l4,5" />
+</vector>

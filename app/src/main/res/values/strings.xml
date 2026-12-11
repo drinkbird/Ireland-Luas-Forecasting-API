@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">Next Tram</string>
+
+    <!-- A direction, by where its trams go. -->
+    <string name="to_terminus">to %s</string>
+    <string name="due">Due</string>
+    <string name="minutes_short">%d min</string>
+    <plurals name="tram_description">
+        <item quantity="one">%2$s, %1$d minute</item>
+        <item quantity="other">%2$s, %1$d minutes</item>
+    </plurals>
+    <string name="tram_due_description">%s, due now</string>
+    <!-- The trams after the next one: "then 19, 31 min". -->
+    <string name="then">then %s</string>
+    <string name="no_trams">No trams due</string>
+    <string name="times_from">Times from %s</string>
+    <string name="no_times">Can\'t get times. Check the watch\'s connection.</string>
+    <string name="try_again">Try again</string>
+    <string name="loading">Getting times</string>
+    <string name="locating">Finding your stop</string>
+
+    <string name="welcome_title">Next Tram</string>
+    <string name="welcome_text">Open on your nearest Luas stop. Your location stays on the watch.</string>
+    <string name="use_location">Use location</string>
+    <string name="choose_stop">Choose a stop</string>
+
+    <string name="edit_favourite">Edit favourite</string>
+    <string name="add_favourite">Add favourite</string>
+    <string name="favourites">Favourites</string>
+    <string name="all_stops">All stops</string>
+    <string name="no_favourites">Open a stop and add it as a favourite. The tile and the watch face show your favourites.</string>
+    <string name="red_line">Red Line</string>
+    <string name="green_line">Green Line</string>
+    <string name="about">Unofficial app. Times: Transport Infrastructure Ireland, CC BY 4.0.</string>
+
+    <string name="when_to_show">When</string>
+    <string name="any_time">Any time</string>
+    <string name="mornings">Mornings</string>
+    <string name="afternoons">Afternoons</string>
+    <string name="afternoons_detail">and evenings</string>
+    <string name="save">Save</string>
+    <string name="remove">Remove</string>
+    <string name="show_first">Show first</string>
+</resources>
