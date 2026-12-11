@@ -1,0 +1,2 @@
+rootProject.name = 'NextTram'
+include ':app'

@@ -1,0 +1,25 @@
+buildscript {
+    ext.kotlin_version = '2.5.0'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // AGP 9.5 needs Android Studio 2026.2.2 (Rabbit 2) or newer.
+        classpath 'com.android.tools.build:gradle:9.5.3'
+        // AGP compiles the Kotlin code itself; this sets the Kotlin version it uses.
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
