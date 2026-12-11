@@ -1,5 +1,9 @@
 package com.drinkbird.nexttram.ui
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.content.Intent
+import android.os.SystemClock
+import android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
 import androidx.compose.foundation.layout.Arrangement
@@ -11,14 +15,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -64,7 +72,8 @@ class HomeState(private val app: NextTramApplication) {
         val isRecent = foundAt?.let { Duration.between(it, now) in Duration.ZERO..LOOK_AGAIN_AFTER } == true
         val oldFavourites = favourites
         favourites = app.favourites.favourites.first()
-        if (start != null && isRecent && !force) {
+        val isNewlyAllowed = canAskForLocation && locator.isAllowed
+        if (start != null && isRecent && !force && !isNewlyAllowed) {
             if (favourites != oldFavourites) choose()
             return
         }
@@ -95,15 +104,27 @@ fun HomeScreen(
 ) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
-    val askForLocation = rememberLauncherForActivityResult(RequestMultiplePermissions()) {
-        scope.launch { state.refresh(force = true) }
+    val context = LocalContext.current
+    var askedAt by remember { mutableLongStateOf(0) }
+    val askForLocation = rememberLauncherForActivityResult(RequestMultiplePermissions()) { granted ->
+        val isAllowed = granted[ACCESS_FINE_LOCATION] == true
+        // After it has been refused twice, Android answers no at once, without asking.
+        if (!isAllowed && SystemClock.elapsedRealtime() - askedAt < 500) {
+            context.startActivity(
+                Intent(ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()),
+            )
+        }
+        scope.launch { state.refresh(force = isAllowed) }
     }
     LaunchedEffect(state) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { state.refresh() }
     }
 
     val start = state.start
-    val onUseLocation = { askForLocation.launch(Locator.PERMISSIONS) }
+    val onUseLocation = {
+        askedAt = SystemClock.elapsedRealtime()
+        askForLocation.launch(Locator.PERMISSIONS)
+    }
     when {
         state.isSearching -> Waiting(stringResource(R.string.locating))
         start != null -> DeparturesScreen(
