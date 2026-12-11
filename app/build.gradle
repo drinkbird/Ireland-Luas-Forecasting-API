@@ -1,6 +1,18 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
+// The upload key, in keystore.properties beside settings.gradle (not in the repository):
+//   storeFile=C:/path/to/key.jks
+//   storePassword=...
+//   keyAlias=...
+//   keyPassword=...
+// Without it, release builds are unsigned.
+def keystoreFile = rootProject.file('keystore.properties')
+def keystore = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystore.load(it) }
+}
+
 android {
     namespace = "com.drinkbird.nexttram"
     // The APIs the code can call; current Jetpack libraries need 37.1 or later. targetSdk, which
@@ -18,8 +30,20 @@ android {
         versionCode = 1
         versionName = '1.0'
     }
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            upload {
+                storeFile = file(keystore['storeFile'])
+                storePassword = keystore['storePassword']
+                keyAlias = keystore['keyAlias']
+                keyPassword = keystore['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
+            // R8 shrinks and optimises the code, and drops resources nothing uses.
+            signingConfig = signingConfigs.findByName('upload')
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
@@ -38,7 +62,6 @@ dependencies {
     implementation platform('androidx.compose:compose-bom:2026.12.00')
     implementation 'androidx.activity:activity-compose:1.13.0'
     implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.11.1'
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1'
     // Compose for Wear OS's Material 3, made for round screens and the crown.
     implementation 'androidx.wear.compose:compose-material3:1.7.2'
     implementation 'androidx.wear.compose:compose-navigation:1.7.2'

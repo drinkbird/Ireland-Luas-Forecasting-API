@@ -1,126 +1,54 @@
-# Ireland Luas Forecasting API
+# Next Tram
 
-A REST API that serves forecasting information about Luas trams in a simple JSON format.
+A Wear OS app that shows when the next Luas tram is due, on the watch face, on a tile and in the app.
 
-Request format:
+<img src="store/screenshots/1-tile.png" width="200" alt="The tile: Dawson, to Broombridge, 4 min, then 11 and 19 min"> <img src="store/screenshots/2-departures.png" width="200" alt="The app: both directions at Dawson"> <img src="store/screenshots/3-branches.png" width="200" alt="Belgard, with trams to Tallaght and Saggart"> <img src="store/screenshots/4-favourites.png" width="200" alt="Favourites for mornings and afternoons">
+
+- **Watch face:** a complication with the wait for the next tram. It counts down, then moves on to the following tram.
+- **Tile:** the next three trams, and any disruption on the line.
+- **App:** opens on your nearest favourite stop, or the nearest stop when none is close.
+
+A favourite is a stop, a direction and a time of day: for example Phibsborough to Brides Glen in the mornings, and Dawson to Broombridge in the afternoons. The tile and the watch face show the one for now.
+
+It works without a phone app, an account or a server of its own.
+
+## Build
+
+Needs JDK 21 and the Android SDK (platform 37.2).
+
 ```
-GET http://[hostname]/api/luas-forecast/[stopcode]
-```
-
-Example call:
-```
-Request:
-http://localhost:49779/api/luas-forecast/PHI
-
-Response:
-{
-   "stopName":"Phibsborough",
-   "message":"Green Line services operating normally",
-   "updatedOn":"2019-01-05T23:21:29",
-   "inboundTrams":[
-      {
-         "destination":"Broombridge",
-         "dueMins":6
-      },
-      {
-         "destination":"Broombridge",
-         "dueMins":19
-      }
-   ],
-   "outboundTrams":[
-      {
-         "destination":"Bride's Glen",
-         "dueMins":0
-      },
-      {
-         "destination":"Bride's Glen",
-         "dueMins":14
-      }
-   ]
-}
+./gradlew testDebugUnitTest assembleDebug
 ```
 
-Supported LUAS stops and their codes:
+Release builds are signed when `keystore.properties` exists: see `app/build.gradle`.
+
+## How it works
+
+- `domain/` has the rules in plain Kotlin: which stop to show, which favourite is for now, how many minutes are left.
+- `data/` reads the forecasts and keeps the latest for each stop.
+- `ui/`, `tile/` and `complication/` show them.
+
+Forecasts are kept as clock times rather than minutes, so everything counts down between fetches and without a connection.
+
+### The Luas forecasting API
+
 ```
-STX, St. Stephen's Green
-HIN, Heuston
-HCT, Heuston
-TPT, The Point
-SDK, Spencer Dock
-MYS, Mayor Square NCI
-GDK, George's Dock
-CON, Connolly
-BUS, Busáras
-ABB, Abbey Street
-JER, Jervis
-FOU, Four Courts
-SMI, Smithfield
-MUS, Museum
-HEU, Heuston
-JAM, James's
-FAT, Fatima
-RIA, Rialto
-SUI, Suir Road
-GOL, Goldenbridge
-DRI, Drimnagh
-BLA, Blackhorse
-BLU, Bluebell
-KYL, Kylemore
-RED, Red Cow
-KIN, Kingswood
-BEL, Belgard
-COO, Cookstown
-HOS, Hospital
-TAL, Tallaght
-FET, Fettercairn
-CVN, Cheeverstown
-CIT, Citywest Campus
-FOR, Fortunestown
-SAG, Saggart
-DEP, Depot
-BRO, Broombridge
-CAB, Cabra
-PHI, Phibsborough
-GRA, Grangegorman
-BRD, Broadstone DIT
-DOM, Dominick
-PAR, Parnell
-OUP, O'Connell Upper
-OGP, O'Connell GPO
-MAR, Marlborough
-WES, Westmoreland
-TRY, Trinity
-DAW, Dawson
-STS, St. Stephen's Green
-HAR, Harcourt
-CHA, Charlemont
-RAN, Ranelagh
-BEE, Beechwood
-COW, Cowper
-MIL, Milltown
-WIN, Windy Arbour
-DUN, Dundrum
-BAL, Balally
-KIL, Kilmacud
-STI, Stillorgan
-SAN, Sandyford
-CPK, Central Park
-GLE, Glencairn
-GAL, The Gallops
-LEO, Leopardstown Valley
-BAW, Ballyogan Wood
-RCC, Racecourse
-CCK, Carrickmines
-BRE, Brennanstown
-LAU, Laughanstown
-CHE, Cherrywood
-BRI, Bride's Glen
+GET https://luasforecasts.rpa.ie/xml/get.ashx?action=forecast&stop=PHI&encrypt=false
+GET https://luasforecasts.rpa.ie/xml/get.ashx?action=stops&encrypt=false
 ```
 
-Project notes:
-- developed using aspnet core and the F# language
-- targets dotnet core 2.2 so it can be developed cross-platform
-- easily extensible to serve more formats via content negotiation
-- this project is unofficial, and it's based on the Transport Infrastructure Ireland's [Luas Forecasting API](https://data.gov.ie/dataset/luas-forecasting-api/resource/48d3cc1a-7c4e-42e4-a513-8ae117ff40b1) licensed under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+Things to know if you use it yourself:
 
-Developed by Tasos Piotopoulos of [DrinkBird](http://drinkbird.com)
+- `dueMins` is a number, `DUE`, or empty. When it's empty, the `tram` isn't a tram: its destination is a note such as `No trams forecast` or `No Northbound Service`.
+- For a stop it doesn't know, it redirects to an HTML error page.
+- `action=stops` lists the stops with their coordinates. `app/src/main/res/raw/stops.xml` is a copy: replace it when stops open or change name.
+
+## The old API
+
+Until 2026 this repository was a JSON API over the same data, in F#. It's at the [`fsharp-api`](../../tree/fsharp-api) tag.
+
+## Credits
+
+Unofficial, and not connected to Luas or Transport Infrastructure Ireland. The times come from TII's [Luas Forecasting API](https://data.gov.ie/dataset/luas-forecasting-api), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Developed by Tasos Piotopoulos of [DrinkBird](http://drinkbird.com). [Privacy policy](PRIVACY.md).

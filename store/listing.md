@@ -1,0 +1,39 @@
+# Google Play listing
+
+## App name (30 characters at most)
+
+Next Tram: Luas times
+
+## Short description (80 at most)
+
+See when the next Luas is due, right on your watch face. Unofficial.
+
+## Full description
+
+When's the next tram? Look at your watch.
+
+Next Tram shows live Luas times on your Wear OS watch:
+
+• On the watch face: a complication that counts down to the next tram, then moves on to the one after.
+• On a tile: the next three trams from your stop, and any disruption on the line.
+• In the app: opens on your nearest stop, with both directions.
+
+Add the stops you use as favourites and say when you use them. In the morning, your watch shows trams to work. In the afternoon, trams home.
+
+Every stop on the Red and Green Lines is included. There's no phone app to install, no account and no ads.
+
+Next Tram is an unofficial app. It isn't connected to Luas or Transport Infrastructure Ireland. Times come from TII's Luas Forecasting API, under the Creative Commons Attribution 4.0 licence. They're forecasts, and can differ from the displays at the stops.
+
+## Graphics
+
+- `icon-512.png`, `feature-graphic.png`: drawn by `StoreGraphics.java`
+- `screenshots/`: from the Wear OS 6 emulator, with example times
+
+## Play Console
+
+- **Category:** Maps & Navigation
+- **Form factor:** add Wear OS under Advanced settings > Form factors, and upload the bundle to the Wear OS track.
+- **Privacy policy:** the address of `PRIVACY.md` on GitHub, once this is on the default branch.
+- **Ads:** none. **Account needed:** no.
+- **Location permission:** only while the app is in use. There's no background location to declare.
+- **Data safety:** DrinkBird receives nothing, and the position never leaves the watch. The stop's code does go to TII's service, and it can be the nearest stop. Read Google's definition of approximate location with that in mind before answering that no data is collected.

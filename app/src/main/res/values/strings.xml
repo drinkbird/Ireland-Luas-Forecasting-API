@@ -21,7 +21,7 @@
     <string name="locating">Finding your stop</string>
 
     <string name="welcome_title">Next Tram</string>
-    <string name="welcome_text">Open on your nearest Luas stop. Your location stays on the watch.</string>
+    <string name="welcome_text">Open on your nearest Luas stop. Only the stop code leaves the watch.</string>
     <string name="use_location">Use location</string>
     <string name="choose_stop">Choose a stop</string>
 
