@@ -5,11 +5,12 @@
     <string name="to_terminus">to %s</string>
     <string name="due">Due</string>
     <string name="minutes_short">%d min</string>
-    <plurals name="tram_description">
-        <item quantity="one">%2$s, %1$d minute</item>
-        <item quantity="other">%2$s, %1$d minutes</item>
+    <!-- For screen readers. -->
+    <plurals name="wait_description">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
     </plurals>
-    <string name="tram_due_description">%s, due now</string>
+    <string name="due_description">due now</string>
     <!-- The trams after the next one: "then 19, 31 min". -->
     <string name="then">then %s</string>
     <string name="no_trams">No trams due</string>
@@ -41,4 +42,11 @@
     <string name="save">Save</string>
     <string name="remove">Remove</string>
     <string name="show_first">Show first</string>
+
+    <!-- The tile and the watch face complication. -->
+    <string name="tile_description">The next trams from your favourite stop</string>
+    <string name="tile_no_favourites">Add a favourite stop in the app to see its trams here.</string>
+    <string name="refresh">Refresh</string>
+    <string name="complication_label">Next tram</string>
+    <string name="complication_description">Next tram to %s</string>
 </resources>

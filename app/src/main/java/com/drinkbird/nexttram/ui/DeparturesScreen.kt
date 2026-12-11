@@ -1,6 +1,5 @@
 package com.drinkbird.nexttram.ui
 
-import android.content.res.Resources
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,7 +35,6 @@ import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import com.drinkbird.nexttram.R
-import com.drinkbird.nexttram.domain.DUBLIN
 import com.drinkbird.nexttram.domain.Direction
 import com.drinkbird.nexttram.domain.Favourite
 import com.drinkbird.nexttram.domain.Forecast
@@ -47,13 +45,11 @@ import com.drinkbird.nexttram.domain.terminus
 import com.drinkbird.nexttram.nextTram
 import java.time.Duration
 import java.time.Instant
-import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val REFRESH_EVERY = Duration.ofSeconds(30)
 private val TIMEOUT = Duration.ofSeconds(10)
-private const val MAX_TRAMS = 3
 
 /** Where the buttons below the departures go. */
 class DeparturesActions(
@@ -177,67 +173,32 @@ private fun StopHeader(stop: Stop) {
 /** The trams one way: the wait for the next one, large, and the ones after it on a line. */
 @Composable
 private fun DirectionBlock(terminus: String, upcoming: List<Tram>, now: Instant) {
-    val trams = upcoming.take(MAX_TRAMS)
-    val resources = LocalResources.current
-    val to = stringResource(R.string.to_terminus, terminus)
-    val none = stringResource(R.string.no_trams)
-    val description = trams
-        .joinToString { tramDescription(resources, it.destination, it.minutesUntil(now)) }
-        .ifEmpty { none }
+    val texts = DepartureTexts(LocalResources.current, upcoming.take(MAX_TRAMS), terminus, now)
     Column(
         Modifier.fillMaxWidth().padding(bottom = 8.dp)
-            .clearAndSetSemantics { contentDescription = "$to: $description" },
+            .clearAndSetSemantics { contentDescription = texts.description },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            to,
+            texts.to,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        val next = trams.firstOrNull()
-        if (next == null) {
-            Text(none, style = MaterialTheme.typography.bodyMedium)
-            return@Column
-        }
-        Text(
-            waitText(resources, next.minutesUntil(now)),
-            style = MaterialTheme.typography.displayMedium,
-            color = MaterialTheme.colorScheme.primary,
-            maxLines = 1,
-        )
-        // Some trams stop short, and the Red Line has branches.
-        val sameEnd = trams.all { it.destination == terminus }
-        if (!sameEnd) Text(next.destination, style = MaterialTheme.typography.titleMedium)
-        val later = trams.drop(1)
-        if (later.isNotEmpty()) {
+        val wait = texts.wait
+        if (wait == null) {
+            Text(stringResource(R.string.no_trams), style = MaterialTheme.typography.bodyMedium)
+        } else {
             Text(
-                stringResource(R.string.then, laterText(resources, later, now, withEnds = !sameEnd)),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
+                wait,
+                style = MaterialTheme.typography.displayMedium,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
             )
+        }
+        texts.destination?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+        texts.later?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
         }
     }
 }
-
-/** "19, 31 min", or "16 min Tallaght" and "25 min Saggart" on lines of their own. */
-private fun laterText(resources: Resources, trams: List<Tram>, now: Instant, withEnds: Boolean) =
-    if (withEnds) {
-        trams.joinToString("
-") { "${waitText(resources, it.minutesUntil(now))} ${it.destination}" }
-    } else {
-        val minutes = trams.map { it.minutesUntil(now) }
-        (minutes.dropLast(1).map(Int::toString) + waitText(resources, minutes.last())).joinToString()
-    }
-
-fun waitText(resources: Resources, minutes: Int): String =
-    if (minutes == 0) resources.getString(R.string.due)
-    else resources.getString(R.string.minutes_short, minutes)
-
-/** For screen readers: "Broombridge, 6 minutes". */
-fun tramDescription(resources: Resources, destination: String, minutes: Int): String =
-    if (minutes == 0) resources.getString(R.string.tram_due_description, destination)
-    else resources.getQuantityString(R.plurals.tram_description, minutes, minutes, destination)
-
-fun clockTime(instant: Instant): String =
-    DateTimeFormatter.ofPattern("HH:mm").withZone(DUBLIN).format(instant)

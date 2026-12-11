@@ -74,7 +74,7 @@ fun FavouritesScreen(onFavourite: (Favourite) -> Unit, onAllStops: () -> Unit) {
 /** Adds a favourite for the stop, or changes [editing]. */
 @Composable
 fun EditFavouriteScreen(stop: Stop, editing: Favourite?, onDone: () -> Unit) {
-    val store = LocalContext.current.nextTram.favourites
+    val app = LocalContext.current.nextTram
     val scope = rememberCoroutineScope()
     var direction by rememberSaveable { mutableStateOf(editing?.direction ?: stop.directions.first()) }
     var time by rememberSaveable { mutableStateOf(editing?.time ?: TimeOfDay.ANY) }
@@ -83,7 +83,8 @@ fun EditFavouriteScreen(stop: Stop, editing: Favourite?, onDone: () -> Unit) {
         if (isDone) return
         isDone = true
         scope.launch {
-            store.update(change)
+            app.favourites.update(change)
+            app.onFavouritesChanged()
             onDone()
         }
     }

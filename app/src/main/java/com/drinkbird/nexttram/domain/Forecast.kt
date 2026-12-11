@@ -52,5 +52,8 @@ data class Forecast(
 
     companion object {
         val STALE_AFTER: Duration = Duration.ofMinutes(10)
+
+        /** How long the tile and the watch face go on counting down without a newer forecast. */
+        val COUNT_DOWN_FOR: Duration = Duration.ofMinutes(30)
     }
 }
