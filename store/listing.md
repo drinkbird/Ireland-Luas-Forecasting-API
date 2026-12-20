@@ -36,4 +36,4 @@ Next Tram is an unofficial app. It isn't connected to Luas or Transport Infrastr
 - **Privacy policy:** https://blog.drinkbird.com/next-tram/privacy/, published from the blog repo (`next-tram-privacy.md`). Keep it in step with `PRIVACY.md`.
 - **Ads:** none. **Account needed:** no.
 - **Location permission:** only while the app is in use. There's no background location to declare.
-- **Data safety:** DrinkBird receives nothing, and the position never leaves the watch. The stop's code does go to TII's service, and it can be the nearest stop. Read Google's definition of approximate location with that in mind before answering that no data is collected.
+- **Data safety:** precise location, collected but not shared, processed only for the request and never stored, optional, for app functionality; encrypted in transit; no accounts. The position never leaves the watch, but the nearest stop's code does go to TII's service, and in the city centre it places the user within Google's 3 km² line for precise location. Play shows this as no data collected, because ephemeral processing isn't listed.
