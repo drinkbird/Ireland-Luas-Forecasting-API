@@ -2,6 +2,8 @@
 
 Last updated: 11 December 2026
 
+The published copy, linked from Google Play, is at https://blog.drinkbird.com/next-tram/privacy/.
+
 Next Tram is a Wear OS app by DrinkBird that shows when Luas trams are due. It has no accounts, ads or analytics, and DrinkBird receives no data from it.
 
 ## Location

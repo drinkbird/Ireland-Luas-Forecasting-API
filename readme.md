@@ -53,4 +53,4 @@ Unofficial, and not connected to Luas or Transport Infrastructure Ireland. The t
 
 The tram icon is Google's [Material Symbols](https://github.com/google/material-design-icons) "tram", under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
-Developed by Tasos Piotopoulos of [DrinkBird](http://drinkbird.com). [Privacy policy](PRIVACY.md).
+Developed by Tasos Piotopoulos of [DrinkBird](http://drinkbird.com). [Privacy policy](https://blog.drinkbird.com/next-tram/privacy/).

@@ -33,7 +33,7 @@ Next Tram is an unofficial app. It isn't connected to Luas or Transport Infrastr
 
 - **Category:** Maps & Navigation
 - **Form factor:** add Wear OS under Advanced settings > Form factors, and upload the bundle to the Wear OS track.
-- **Privacy policy:** the address of `PRIVACY.md` on GitHub, once this is on the default branch.
+- **Privacy policy:** https://blog.drinkbird.com/next-tram/privacy/, published from the blog repo (`next-tram-privacy.md`). Keep it in step with `PRIVACY.md`.
 - **Ads:** none. **Account needed:** no.
 - **Location permission:** only while the app is in use. There's no background location to declare.
 - **Data safety:** DrinkBird receives nothing, and the position never leaves the watch. The stop's code does go to TII's service, and it can be the nearest stop. Read Google's definition of approximate location with that in mind before answering that no data is collected.
