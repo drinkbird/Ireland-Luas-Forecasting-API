@@ -133,12 +133,12 @@ fun HomeScreen(
             actions = actions,
             onUseLocation = onUseLocation.takeIf { state.canAskForLocation },
         )
-        else -> WelcomeScreen(onUseLocation.takeIf { state.canAskForLocation }, actions.openLines)
+        else -> WelcomeScreen(onUseLocation.takeIf { state.canAskForLocation }, actions)
     }
 }
 
 @Composable
-private fun WelcomeScreen(onUseLocation: (() -> Unit)?, onChooseStop: () -> Unit) {
+private fun WelcomeScreen(onUseLocation: (() -> Unit)?, actions: DeparturesActions) {
     ListScreen {
         item { ListHeader { Text(stringResource(R.string.welcome_title)) } }
         if (onUseLocation != null) {
@@ -155,7 +155,10 @@ private fun WelcomeScreen(onUseLocation: (() -> Unit)?, onChooseStop: () -> Unit
             }
         }
         item {
-            ListButton(stringResource(R.string.choose_stop), onClick = onChooseStop)
+            ListButton(stringResource(R.string.choose_stop), onClick = actions.openLines)
+        }
+        item {
+            ListButton(stringResource(R.string.privacy), onClick = actions.openPrivacy)
         }
     }
 }

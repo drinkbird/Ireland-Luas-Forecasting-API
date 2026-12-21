@@ -57,6 +57,7 @@ class DeparturesActions(
     val editFavourite: (Favourite) -> Unit,
     val openFavourites: () -> Unit,
     val openLines: () -> Unit,
+    val openPrivacy: () -> Unit,
 )
 
 /** A stop's next trams, kept up to date while on screen. */
@@ -150,6 +151,9 @@ fun DeparturesScreen(
             item {
                 ListButton(stringResource(R.string.use_location), onClick = onUseLocation)
             }
+        }
+        item {
+            ListButton(stringResource(R.string.privacy), onClick = actions.openPrivacy)
         }
         item {
             Note(stringResource(R.string.about), MaterialTheme.colorScheme.onSurfaceVariant)

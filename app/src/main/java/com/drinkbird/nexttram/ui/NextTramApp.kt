@@ -16,6 +16,7 @@ import com.drinkbird.nexttram.nextTram
 private const val HOME = "home"
 private const val LINES = "lines"
 private const val FAVOURITES = "favourites"
+private const val PRIVACY = "privacy"
 
 private fun stopRoute(code: String, direction: Direction?) = "stop/$code/${direction ?: "-"}"
 
@@ -40,6 +41,7 @@ fun NextTramApp(requested: StartingStop?, onRequestShown: () -> Unit) {
             editFavourite = { nav.navigate("favourite/${it.stopCode}/${it.direction}/${it.time}") },
             openFavourites = { nav.navigate(FAVOURITES) },
             openLines = { nav.navigate(LINES) },
+            openPrivacy = { nav.navigate(PRIVACY) },
         )
     }
 
@@ -56,6 +58,9 @@ fun NextTramApp(requested: StartingStop?, onRequestShown: () -> Unit) {
                     firstDirection = Direction.entries.find { it.name == direction },
                     actions = actions,
                 )
+            }
+            composable(PRIVACY) {
+                PrivacyScreen()
             }
             composable(LINES) {
                 LinesScreen(onLine = { nav.navigate("line/$it") })

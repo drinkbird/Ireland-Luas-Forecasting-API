@@ -32,6 +32,12 @@
     <string name="no_favourites">Open a stop and add it as a favourite. The tile and the watch face show your favourites.</string>
     <string name="red_line">Red Line</string>
     <string name="green_line">Green Line</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_no_data">No accounts, ads or analytics. DrinkBird receives no data from this app.</string>
+    <string name="privacy_location">If you allow it, your location finds the nearest stop while the app is open. It stays on the watch and isn\'t stored.</string>
+    <string name="privacy_sent">To get the times, the app sends a stop code to Transport Infrastructure Ireland (luasforecasts.rpa.ie).</string>
+    <string name="privacy_stored">Your favourites and the latest times are kept on the watch.</string>
+    <string name="privacy_full">Full policy: blog.drinkbird.com/next-tram/privacy</string>
     <string name="about">Unofficial app. Times: Transport Infrastructure Ireland, CC BY 4.0.</string>
 
     <string name="when_to_show">When</string>
