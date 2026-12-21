@@ -34,6 +34,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
+import com.drinkbird.nexttram.BuildConfig
 import com.drinkbird.nexttram.R
 import com.drinkbird.nexttram.domain.Direction
 import com.drinkbird.nexttram.domain.Favourite
@@ -156,7 +157,10 @@ fun DeparturesScreen(
             ListButton(stringResource(R.string.privacy), onClick = actions.openPrivacy)
         }
         item {
-            Note(stringResource(R.string.about), MaterialTheme.colorScheme.onSurfaceVariant)
+            Note(
+                stringResource(R.string.about, BuildConfig.VERSION_NAME),
+                MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
