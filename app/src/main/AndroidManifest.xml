@@ -30,7 +30,8 @@
             android:name=".ui.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:taskAffinity="">
+            android:taskAffinity=""
+            android:theme="@style/WatchTheme.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

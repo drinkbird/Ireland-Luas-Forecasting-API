@@ -1,0 +1,4 @@
+<resources>
+    <!-- The app icon while the app starts: 48dp on screen, the size Google Play asks for. -->
+    <dimen name="splash_icon_size">48dp</dimen>
+</resources>

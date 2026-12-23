@@ -31,7 +31,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.material3.CircularProgressIndicator
-import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
@@ -140,12 +139,12 @@ fun HomeScreen(
 @Composable
 private fun WelcomeScreen(onUseLocation: (() -> Unit)?, actions: DeparturesActions) {
     ListScreen {
-        item { ListHeader { Text(stringResource(R.string.welcome_title)) } }
+        item { Header { Text(stringResource(R.string.welcome_title)) } }
         if (onUseLocation != null) {
             item {
                 Text(
                     stringResource(R.string.welcome_text),
-                    Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    Modifier.shrinkAtEdges(this).fillMaxWidth().padding(bottom = 8.dp),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyMedium,
                 )

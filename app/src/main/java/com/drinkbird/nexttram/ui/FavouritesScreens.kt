@@ -1,6 +1,5 @@
 package com.drinkbird.nexttram.ui
 
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -8,12 +7,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.wear.compose.material3.ListHeader
-import androidx.wear.compose.material3.RadioButton
 import androidx.wear.compose.material3.Text
 import com.drinkbird.nexttram.R
 import com.drinkbird.nexttram.domain.Direction
@@ -53,7 +49,7 @@ fun FavouritesScreen(onFavourite: (Favourite) -> Unit, onAllStops: () -> Unit) {
     val favourites by app.favourites.favourites.collectAsStateWithLifecycle(initialValue = null)
     val shown = favourites ?: return
     ListScreen {
-        item { ListHeader { Text(stringResource(R.string.favourites)) } }
+        item { Header { Text(stringResource(R.string.favourites)) } }
         if (shown.isEmpty()) item { Note(stringResource(R.string.no_favourites)) }
         for (favourite in shown) {
             val stop = app.stop(favourite.stopCode) ?: continue
@@ -90,33 +86,28 @@ fun EditFavouriteScreen(stop: Stop, editing: Favourite?, onDone: () -> Unit) {
     }
 
     ListScreen {
-        item { ListHeader { Text(stop.name) } }
+        item { Header { Text(stop.name) } }
         // At a one-way stop there's nothing to choose.
         if (stop.directions.size > 1) {
             for (option in stop.directions) {
                 item {
-                    RadioButton(
-                        selected = direction == option,
+                    Choice(
+                        stringResource(R.string.to_terminus, stop.terminus(option)),
+                        isSelected = direction == option,
                         onSelect = { direction = option },
-                        modifier = Modifier.fillMaxWidth(),
-                        label = { Text(stringResource(R.string.to_terminus, stop.terminus(option))) },
                     )
                 }
             }
         }
-        item { ListHeader { Text(stringResource(R.string.when_to_show)) } }
+        item { Header { Text(stringResource(R.string.when_to_show)) } }
         for (option in TimeOfDay.entries) {
             item {
-                RadioButton(
-                    selected = time == option,
+                Choice(
+                    stringResource(option.label),
+                    isSelected = time == option,
                     onSelect = { time = option },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(option.label)) },
-                    secondaryLabel = if (option == TimeOfDay.AFTERNOON) {
-                        { Text(stringResource(R.string.afternoons_detail)) }
-                    } else {
-                        null
-                    },
+                    secondaryText = stringResource(R.string.afternoons_detail)
+                        .takeIf { option == TimeOfDay.AFTERNOON },
                 )
             }
         }

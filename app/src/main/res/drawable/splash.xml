@@ -1,0 +1,8 @@
+<!-- The icon at its own size, whatever space the system gives it. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/splash_icon_size"
+        android:height="@dimen/splash_icon_size"
+        android:drawable="@drawable/splash_icon"
+        android:gravity="center" />
+</layer-list>

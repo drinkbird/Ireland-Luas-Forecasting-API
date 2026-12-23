@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.drinkbird.nexttram.domain.Direction
 import com.drinkbird.nexttram.domain.StartingStop
 import com.drinkbird.nexttram.nextTram
@@ -18,6 +19,7 @@ class MainActivity : ComponentActivity() {
     private var requested by mutableStateOf<StartingStop?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         // When the system recreates the activity, the screen that was open comes back instead.
         if (savedInstanceState == null) requested = requestedStop(intent)

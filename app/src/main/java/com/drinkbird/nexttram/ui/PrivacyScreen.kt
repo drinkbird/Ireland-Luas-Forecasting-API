@@ -2,7 +2,6 @@ package com.drinkbird.nexttram.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import com.drinkbird.nexttram.R
@@ -11,7 +10,7 @@ import com.drinkbird.nexttram.R
 @Composable
 fun PrivacyScreen() {
     ListScreen {
-        item { ListHeader { Text(stringResource(R.string.privacy)) } }
+        item { Header { Text(stringResource(R.string.privacy)) } }
         for (paragraph in listOf(
             R.string.privacy_no_data,
             R.string.privacy_location,

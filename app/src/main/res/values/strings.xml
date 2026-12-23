@@ -38,7 +38,7 @@
     <string name="privacy_sent">To get the times, the app sends a stop code to Transport Infrastructure Ireland (luasforecasts.rpa.ie).</string>
     <string name="privacy_stored">Your favourites and the latest times are kept on the watch.</string>
     <string name="privacy_full">Full policy: blog.drinkbird.com/next-tram/privacy</string>
-    <string name="about">Next Tram %1$s. Unofficial app. Times: Transport Infrastructure Ireland, CC BY 4.0.</string>
+    <string name="about">Next Tram %1$s. Unofficial, not a government app. Times: Transport Infrastructure Ireland (data.gov.ie), CC BY 4.0.</string>
 
     <string name="when_to_show">When</string>
     <string name="any_time">Any time</string>

@@ -3,7 +3,6 @@ package com.drinkbird.nexttram.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.Text
 import com.drinkbird.nexttram.R
 import com.drinkbird.nexttram.domain.Line
@@ -15,7 +14,7 @@ private val Line.label get() = if (this == Line.RED) R.string.red_line else R.st
 @Composable
 fun LinesScreen(onLine: (Line) -> Unit) {
     ListScreen {
-        item { ListHeader { Text(stringResource(R.string.all_stops)) } }
+        item { Header { Text(stringResource(R.string.all_stops)) } }
         for (line in Line.entries) {
             item {
                 ListButton(
@@ -33,7 +32,7 @@ fun LinesScreen(onLine: (Line) -> Unit) {
 fun StopsScreen(line: Line, onStop: (Stop) -> Unit) {
     val stops = LocalContext.current.nextTram.stops.filter { it.line == line }
     ListScreen {
-        item { ListHeader { Text(stringResource(line.label), color = line.color) } }
+        item { Header { Text(stringResource(line.label), color = line.color) } }
         items(stops.size, key = { stops[it].code }) { index ->
             ListButton(stops[index].name, onClick = { onStop(stops[index]) })
         }

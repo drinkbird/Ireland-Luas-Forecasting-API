@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -31,7 +32,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumnItemScope
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import com.drinkbird.nexttram.BuildConfig
@@ -51,6 +52,9 @@ import kotlinx.coroutines.launch
 
 private val REFRESH_EVERY = Duration.ofSeconds(30)
 private val TIMEOUT = Duration.ofSeconds(10)
+
+/** Where Wear OS's large screens start. */
+private const val LARGE_SCREEN_DP = 225
 
 /** Where the buttons below the departures go. */
 class DeparturesActions(
@@ -98,6 +102,7 @@ fun DeparturesScreen(
         }
     }
 
+    val resources = LocalResources.current
     val shown = forecast
     if (shown == null && isLoading) {
         Waiting(stringResource(R.string.loading))
@@ -124,7 +129,11 @@ fun DeparturesScreen(
             }
             shown.disruption?.let { item { Note(it, MaterialTheme.colorScheme.error) } }
             for (direction in stop.directions.sortedByDescending { it == firstDirection }) {
-                item { DirectionBlock(stop.terminus(direction), shown.upcoming(direction, now), now) }
+                val trams = shown.upcoming(direction, now).take(MAX_TRAMS)
+                val texts = DepartureTexts(resources, trams, stop.terminus(direction), now)
+                val laterLines = texts.later?.lines().orEmpty()
+                item { NextTram(texts) }
+                items(laterLines.size) { LaterTrams(laterLines[it], isLast = it == laterLines.lastIndex) }
             }
         }
         for (favourite in favourites.filter { it.stopCode == stop.code }) {
@@ -166,8 +175,8 @@ fun DeparturesScreen(
 }
 
 @Composable
-private fun StopHeader(stop: Stop) {
-    ListHeader {
+private fun TransformingLazyColumnItemScope.StopHeader(stop: Stop) {
+    Header {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -178,12 +187,12 @@ private fun StopHeader(stop: Stop) {
     }
 }
 
-/** The trams one way: the wait for the next one, large, and the ones after it on a line. */
+/** Where a direction's trams go, and the wait for the next one, large. */
 @Composable
-private fun DirectionBlock(terminus: String, upcoming: List<Tram>, now: Instant) {
-    val texts = DepartureTexts(LocalResources.current, upcoming.take(MAX_TRAMS), terminus, now)
+private fun TransformingLazyColumnItemScope.NextTram(texts: DepartureTexts) {
     Column(
-        Modifier.fillMaxWidth().padding(bottom = 8.dp)
+        Modifier.shrinkAtEdges(this).fillMaxWidth()
+            .padding(bottom = if (texts.later == null) 8.dp else 0.dp)
             .clearAndSetSemantics { contentDescription = texts.description },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -205,8 +214,25 @@ private fun DirectionBlock(terminus: String, upcoming: List<Tram>, now: Instant)
             )
         }
         texts.destination?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
-        texts.later?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-        }
     }
+}
+
+/**
+ * A line of the trams after the next one. Each is an item of its own, so that it shrinks to fit when
+ * it's at the bottom of a small round screen. [NextTram]'s description includes them.
+ */
+@Composable
+private fun TransformingLazyColumnItemScope.LaterTrams(text: String, isLast: Boolean) {
+    Text(
+        text,
+        Modifier.shrinkAtEdges(this).fillMaxWidth()
+            .padding(bottom = if (isLast) 8.dp else 0.dp)
+            .clearAndSetSemantics {},
+        style = if (LocalConfiguration.current.screenWidthDp < LARGE_SCREEN_DP) {
+            MaterialTheme.typography.bodySmall
+        } else {
+            MaterialTheme.typography.bodyMedium
+        },
+        textAlign = TextAlign.Center,
+    )
 }

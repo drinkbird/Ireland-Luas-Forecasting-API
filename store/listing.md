@@ -12,6 +12,8 @@ See when the next Luas is due, right on your watch face. Unofficial.
 
 When's the next tram? Look at your watch.
 
+This is an unofficial app. It doesn't represent a government entity, and isn't connected to Luas or Transport Infrastructure Ireland (TII).
+
 Next Tram shows live Luas times on your Wear OS watch:
 
 • On the watch face: a complication that counts down to the next tram, then moves on to the one after.
@@ -22,7 +24,15 @@ Add the stops you use as favourites and say when you use them. In the morning, y
 
 Every stop on the Red and Green Lines is included. There's no phone app to install, no account and no ads.
 
-Next Tram is an unofficial app. It isn't connected to Luas or Transport Infrastructure Ireland. Times come from TII's Luas Forecasting API, under the Creative Commons Attribution 4.0 licence. They're forecasts, and can differ from the displays at the stops. The tram icon is Google's Material Symbols "tram", under the Apache License 2.0.
+WHERE THE INFORMATION COMES FROM
+The times, stops and disruption notices come from TII's Luas Forecasting API, published on Ireland's open data portal under the Creative Commons Attribution 4.0 licence:
+https://data.gov.ie/dataset/luas-forecasting-api
+TII's website: https://www.tii.ie/
+The times are forecasts, and can differ from the displays at the stops.
+
+The tram icon is Google's Material Symbols "tram", under the Apache License 2.0.
+
+(Google Play rejected 1.0.3 in December 2026 for having no link to the official source here. Apps that show government information need the link and the disclaimer.)
 
 ## Graphics
 

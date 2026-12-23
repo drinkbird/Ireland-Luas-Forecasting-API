@@ -27,8 +27,8 @@ android {
         // Wear OS 3 (Android 11) and later.
         minSdk = 30
         targetSdk = 36
-        versionCode = 4
-        versionName = '1.0.3'
+        versionCode = 5
+        versionName = '1.0.4'
     }
     signingConfigs {
         if (keystoreFile.exists()) {
@@ -63,6 +63,7 @@ android {
 dependencies {
     implementation platform('androidx.compose:compose-bom:2026.12.00')
     implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.core:core-splashscreen:1.2.0'
     implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.11.1'
     // Compose for Wear OS's Material 3, made for round screens and the crown.
     implementation 'androidx.wear.compose:compose-material3:1.7.2'

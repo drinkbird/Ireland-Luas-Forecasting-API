@@ -1,0 +1,4 @@
+<resources>
+    <!-- From Android 12 the system draws it 1.2 times as large, which makes 48dp. -->
+    <dimen name="splash_icon_size">40dp</dimen>
+</resources>

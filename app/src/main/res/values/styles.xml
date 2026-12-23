@@ -3,4 +3,11 @@
     <style name="WatchTheme" parent="android:Theme.DeviceDefault">
         <item name="android:windowBackground">@android:color/black</item>
     </style>
+
+    <!-- While the app starts: its icon on black, as Google Play requires of watch apps. -->
+    <style name="WatchTheme.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash</item>
+        <item name="postSplashScreenTheme">@style/WatchTheme</item>
+    </style>
 </resources>
